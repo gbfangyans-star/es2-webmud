@@ -1210,7 +1210,7 @@ function connect(){
   if(ws&&[WebSocket.OPEN,WebSocket.CONNECTING].includes(ws.readyState))return;
   manualDisconnect=false;if(reconnectTimer){clearBg(reconnectTimer);reconnectTimer=null;}
   const token=resumeToken.get();
-  conn.textContent='CONNECTING';const proto=location.protocol==='https:'?'wss':'ws';const sock=ws=new WebSocket(`${proto}://${location.host}/mud${RESUME_ENABLED?'?hold=1'+(token?'&resume='+encodeURIComponent(token):''):''}`);ws.binaryType='arraybuffer';
+  conn.textContent='CONNECTING';const proto=location.protocol==='https:'?'wss':'ws';const sock=ws=new WebSocket(`${proto}://${location.host}/mud${RESUME_ENABLED?'?hold=1'+(token?'&resume='+encodeURIComponent(token):''):''}`);ws.binaryType='arraybuffer';const wsDecoder=new TextDecoder('utf-8');
   // 每條連線只處理自己的事件：舊連線晚到的「已關閉」不能把新接上的連線狀態清掉。
   ws.onopen=()=>{
     if(sock!==ws)return;
@@ -1234,7 +1234,10 @@ function connect(){
   };
   ws.onmessage=e=>{
     if(sock!==ws)return;
-    const raw=e.data instanceof ArrayBuffer?new TextDecoder('utf-8').decode(e.data):e.data;
+    // 一個中文字可能被切在兩個 WebSocket 訊息之間（遊戲一次送 4096 位元組，網路再切成小段），
+    // 每個連線用同一個串流解碼器，半個字先暫存、等下一段湊齊，才不會變成「���」。
+    const raw=e.data instanceof ArrayBuffer?wsDecoder.decode(e.data,{stream:true}):e.data;
+    if(raw==='')return;
     if(handleBridgeMessage(raw))return;
     observeContext(raw);print(raw);
     // A completed movement command must refresh ROOM/NAME/EXITS immediately. The
