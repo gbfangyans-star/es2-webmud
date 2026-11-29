@@ -20,6 +20,7 @@
   fighter.tiger    虎刀門         taoist.fire      朱衣派
   taoist.storm     玄衣派         mao-shan.fog     幻霧觀
   mao-shan.wind    隱風觀         soldier.ber      振武軍營
+  soldier.wuwei    武威軍營
   scholar.myst     步玄派         alchemist.dragon 龍圖丹派
   alchemist.wu     武陀灸堂       scholar.sky      玄天派
   taoist.thunder   紫衣派         taoist.freeze    素衣派
