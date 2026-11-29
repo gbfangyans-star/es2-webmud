@@ -285,7 +285,7 @@ def test_task_three_clues():
 
 def test_task_one_data():
     s = read(NPC / 'fan_tieshan.c')
-    for ev in ('/d/oldpine/npc/obj/head_cloth', '/d/swaylan/forest/npc/obj/bi_jade_armor',
+    for ev in ('/d/oldpine/npc/obj/xue_biao_gauntlets', '/d/swaylan/forest/npc/obj/bi_jade_armor',
                '/d/swaylan/forest/npc/obj/dragon_tiger_axe', '/d/swaylan/forest/npc/obj/needle_sword',
                '/d/lee/npc/obj/black_stone_axe', '/custom/weapon/blunt/black_iron_hammer'):
         assert '"' + ev + '"' in s, ev
@@ -307,3 +307,9 @@ def test_tea_jar_and_food():
     w = read(NPC / 'waiter.c')
     for g in ('"/obj/food/manto"', '"/obj/food/pork"', '"/d/wuwei/npc/obj/noodle"', '"/d/wuwei/npc/obj/braised_beef"'):
         assert g in w
+
+
+def test_xue_biao_gauntlets():
+    g = read(MUD / 'd/oldpine/npc/obj/xue_biao_gauntlets.c')
+    assert '"armor": 3,' in g and '"str": 1,' in g and 'inherit F_HAND_EQ;' in g
+    assert 'xue_biao_gauntlets' in read(MUD / 'd/oldpine/npc/xue_biao.c')
