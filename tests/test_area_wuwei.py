@@ -314,3 +314,15 @@ def test_plate_gauntlets():
     assert '"armor": 3,' in g and '"str": 1,' in g and 'inherit F_HAND_EQ;' in g
     assert 'set("value", 14000);' in g and '彪' not in g.split('set_name')[1] and '徐' not in g.split('set_name')[1]   # 裝備上不放人名
     assert 'plate_gauntlets' in read(MUD / 'd/oldpine/npc/xue_biao.c')
+
+
+def test_soldier_wuwei_help_follows_soldier_ber_layout():
+    t = read(MUD / 'docs/help/soldier.wuwei.txt')
+    b = read(MUD / 'docs/help/soldier.ber.txt')
+    for head in ('職業：', '種族：', '性別：', '入伍：', '技能：', '◎ '):
+        assert head in t and head in b
+    for sk in ('powerblow', 'wuwei_pike', 'wuwei_grapple', 'tiger_array', 'iron_wall_steps'):
+        assert f'（{sk}）' in t
+    for field in ('技能種類：', '學習條件：', '特殊能力：', '練成等級：', '能力提昇：', '歷練提昇：'):
+        assert t.count(field) >= 5, field
+    assert 'tactic arrow' in t and 'tactic snake' in t and 'tactic circle' in t
