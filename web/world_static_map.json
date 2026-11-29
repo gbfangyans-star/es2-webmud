@@ -3515,6 +3515,197 @@
       "area": "喬陰東郊",
       "x": 7,
       "y": 3
+    },
+    {
+      "id": "/d/wuwei/road1",
+      "label": "南郊官道",
+      "area": "水嵐縣",
+      "x": 0,
+      "y": 5
+    },
+    {
+      "id": "/d/wuwei/road2",
+      "label": "南郊官道",
+      "area": "水嵐縣",
+      "x": 0,
+      "y": 6
+    },
+    {
+      "id": "/d/wuwei/road3",
+      "label": "西南官道",
+      "area": "水嵐縣",
+      "x": -1,
+      "y": 7
+    },
+    {
+      "id": "/d/wuwei/road4",
+      "label": "驛亭",
+      "area": "水嵐縣",
+      "x": -2,
+      "y": 8
+    },
+    {
+      "id": "/d/wuwei/road5",
+      "label": "西南官道",
+      "area": "水嵐縣",
+      "x": -3,
+      "y": 9
+    },
+    {
+      "id": "/d/wuwei/road6",
+      "label": "西南官道",
+      "area": "水嵐縣",
+      "x": -4,
+      "y": 10
+    },
+    {
+      "id": "/d/wuwei/road7",
+      "label": "西南官道",
+      "area": "水嵐縣",
+      "x": -5,
+      "y": 11
+    },
+    {
+      "id": "/d/wuwei/road8",
+      "label": "官道岔口",
+      "area": "水嵐縣",
+      "x": -6,
+      "y": 12
+    },
+    {
+      "id": "/d/wuwei/gate",
+      "label": "轅門",
+      "area": "武威軍營",
+      "x": -7,
+      "y": 12
+    },
+    {
+      "id": "/d/wuwei/recruit",
+      "label": "徵兵處",
+      "area": "武威軍營",
+      "x": -7,
+      "y": 13
+    },
+    {
+      "id": "/d/wuwei/yard_e",
+      "label": "校場東",
+      "area": "武威軍營",
+      "x": -8,
+      "y": 12
+    },
+    {
+      "id": "/d/wuwei/yard",
+      "label": "校場",
+      "area": "武威軍營",
+      "x": -9,
+      "y": 12
+    },
+    {
+      "id": "/d/wuwei/yard_w",
+      "label": "校場西",
+      "area": "武威軍營",
+      "x": -10,
+      "y": 12
+    },
+    {
+      "id": "/d/wuwei/muster",
+      "label": "點兵臺",
+      "area": "武威軍營",
+      "x": -11,
+      "y": 12,
+      "layer": "點兵臺"
+    },
+    {
+      "id": "/d/wuwei/road_c",
+      "label": "中軍道",
+      "area": "武威軍營",
+      "x": -9,
+      "y": 11
+    },
+    {
+      "id": "/d/wuwei/road_e",
+      "label": "東營道",
+      "area": "武威軍營",
+      "x": -8,
+      "y": 11
+    },
+    {
+      "id": "/d/wuwei/road_w",
+      "label": "西營道",
+      "area": "武威軍營",
+      "x": -10,
+      "y": 11
+    },
+    {
+      "id": "/d/wuwei/tent_main",
+      "label": "中軍大帳",
+      "area": "武威軍營",
+      "x": -9,
+      "y": 10
+    },
+    {
+      "id": "/d/wuwei/tent_staff",
+      "label": "軍師帳",
+      "area": "武威軍營",
+      "x": -8,
+      "y": 10
+    },
+    {
+      "id": "/d/wuwei/armory",
+      "label": "軍械庫",
+      "area": "武威軍營",
+      "x": -7,
+      "y": 10
+    },
+    {
+      "id": "/d/wuwei/hospital",
+      "label": "傷兵營",
+      "area": "武威軍營",
+      "x": -7,
+      "y": 11
+    },
+    {
+      "id": "/d/wuwei/tower",
+      "label": "瞭望箭樓",
+      "area": "武威軍營",
+      "x": -9,
+      "y": 10,
+      "layer": "箭樓"
+    },
+    {
+      "id": "/d/wuwei/kitchen",
+      "label": "伙房",
+      "area": "武威軍營",
+      "x": -10,
+      "y": 10
+    },
+    {
+      "id": "/d/wuwei/granary",
+      "label": "糧倉",
+      "area": "武威軍營",
+      "x": -11,
+      "y": 10
+    },
+    {
+      "id": "/d/wuwei/stable",
+      "label": "馬廄",
+      "area": "武威軍營",
+      "x": -11,
+      "y": 11
+    },
+    {
+      "id": "/d/wuwei/barracks",
+      "label": "營舍",
+      "area": "武威軍營",
+      "x": -11,
+      "y": 12
+    },
+    {
+      "id": "/d/wuwei/prison",
+      "label": "囚營",
+      "area": "武威軍營",
+      "x": -11,
+      "y": 13
     }
   ],
   "edges": [
@@ -9660,6 +9851,378 @@
       "from": "/d/graveyard/grave4",
       "to": "/d/graveyard/grave2",
       "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/swaylan/south_gate",
+      "to": "/d/wuwei/road1",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road1",
+      "to": "/d/swaylan/south_gate",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road1",
+      "to": "/d/wuwei/road2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road2",
+      "to": "/d/wuwei/road1",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road2",
+      "to": "/d/wuwei/road3",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road3",
+      "to": "/d/wuwei/road2",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road3",
+      "to": "/d/wuwei/road4",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road4",
+      "to": "/d/wuwei/road3",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road4",
+      "to": "/d/wuwei/road5",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road5",
+      "to": "/d/wuwei/road4",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road5",
+      "to": "/d/wuwei/road6",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road6",
+      "to": "/d/wuwei/road5",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road6",
+      "to": "/d/wuwei/road7",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road7",
+      "to": "/d/wuwei/road6",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road7",
+      "to": "/d/wuwei/road8",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road8",
+      "to": "/d/wuwei/road7",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road8",
+      "to": "/d/wuwei/gate",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/gate",
+      "to": "/d/wuwei/road8",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/gate",
+      "to": "/d/wuwei/yard_e",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/gate",
+      "to": "/d/wuwei/recruit",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/recruit",
+      "to": "/d/wuwei/gate",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/yard_e",
+      "to": "/d/wuwei/gate",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/yard_e",
+      "to": "/d/wuwei/yard",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/yard_e",
+      "to": "/d/wuwei/road_e",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/yard",
+      "to": "/d/wuwei/yard_e",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/yard",
+      "to": "/d/wuwei/yard_w",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/yard",
+      "to": "/d/wuwei/road_c",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/yard_w",
+      "to": "/d/wuwei/yard",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/yard_w",
+      "to": "/d/wuwei/road_w",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/yard_w",
+      "to": "/d/wuwei/muster",
+      "direction": "westup",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/muster",
+      "to": "/d/wuwei/yard_w",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_c",
+      "to": "/d/wuwei/road_w",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_c",
+      "to": "/d/wuwei/road_e",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_c",
+      "to": "/d/wuwei/tent_main",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_c",
+      "to": "/d/wuwei/yard",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_e",
+      "to": "/d/wuwei/road_c",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_e",
+      "to": "/d/wuwei/hospital",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_e",
+      "to": "/d/wuwei/yard_e",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_w",
+      "to": "/d/wuwei/road_c",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_w",
+      "to": "/d/wuwei/stable",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_w",
+      "to": "/d/wuwei/kitchen",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road_w",
+      "to": "/d/wuwei/yard_w",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/tent_main",
+      "to": "/d/wuwei/road_c",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/tent_main",
+      "to": "/d/wuwei/tent_staff",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/tent_main",
+      "to": "/d/wuwei/tower",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/tent_staff",
+      "to": "/d/wuwei/tent_main",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/tent_staff",
+      "to": "/d/wuwei/armory",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/armory",
+      "to": "/d/wuwei/tent_staff",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/armory",
+      "to": "/d/wuwei/hospital",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/hospital",
+      "to": "/d/wuwei/armory",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/hospital",
+      "to": "/d/wuwei/road_e",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/kitchen",
+      "to": "/d/wuwei/road_w",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/kitchen",
+      "to": "/d/wuwei/granary",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/granary",
+      "to": "/d/wuwei/kitchen",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/granary",
+      "to": "/d/wuwei/stable",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/stable",
+      "to": "/d/wuwei/granary",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/stable",
+      "to": "/d/wuwei/road_w",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/stable",
+      "to": "/d/wuwei/barracks",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/barracks",
+      "to": "/d/wuwei/stable",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/barracks",
+      "to": "/d/wuwei/prison",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/prison",
+      "to": "/d/wuwei/barracks",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/tower",
+      "to": "/d/wuwei/tent_main",
+      "direction": "down",
       "resolved": true
     }
   ],
