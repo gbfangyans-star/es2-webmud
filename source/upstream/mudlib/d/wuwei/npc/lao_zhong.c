@@ -9,7 +9,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("老鍾", ({ "lao zhong", "lao", "zhong", "cook" }));
+    set_name("老鍾", ({ "lao zhong", "lao", "zhong", "cook", "老鍾", "伙頭軍" }));
     set("title", "伙頭軍");
     set_race("human");
     set_class("soldier");
