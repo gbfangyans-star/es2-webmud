@@ -11,7 +11,7 @@ inherit F_VILLAGER;
 
 // 差事：({ 名稱, 目標說明, 證物檔, 差事功勳, 最低軍階 })
 private mixed *TASKS = ({
-    ({ "清剿老松林匪首", "老松林的匪首徐彪",       "/d/oldpine/npc/obj/xue_biao_gauntlets",      250, 1 }),
+    ({ "清剿老松林匪首", "老松林的匪首徐彪",       "/d/oldpine/npc/obj/plate_gauntlets",      250, 1 }),
     ({ "肅清密林山寨",   "水嵐密林的大頭目",       "/d/swaylan/forest/npc/obj/bi_jade_armor",    350, 1 }),
     ({ "討伐密林大統領", "水嵐密林的大統領",       "/d/swaylan/forest/npc/obj/dragon_tiger_axe", 1000, 4 }),
     ({ "剿滅密林賊帥",   "水嵐密林的賊帥",         "/d/swaylan/forest/npc/obj/needle_sword",     1500, 4 }),
