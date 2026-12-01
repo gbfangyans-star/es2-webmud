@@ -103,14 +103,17 @@ void accept_inquiry(object who, string key)
         command("say 拿到了什麼憑據？有的話交給我對照名冊。");
         break;
     case 4:
-        if( !find_spy(who) ) {
-            spawn_spy(who);
-            command("say 那人還在營道上走動，你再留心看看。");
-        } else
-            command("say 他是巡營隊裡的人，壯士自己留心看看。");
-        break;
     case 5:
-        command("say 他往轅門逃了，快追！");
+        // 奸細是每位玩家各自一份，下線、伺服器重開、時間到都會消失（進度還記在玩家身上）。
+        // 進度 4、5 時奸細不在了，就退回 4 並重新放一個，玩家才能繼續查（使用者回報，2026-12-01）。
+        if( !find_spy(who) ) {
+            who->set(GS_STAGE, 4);
+            spawn_spy(who);
+            command("say 那人又在營道上走動了，你再留心看看。");
+        } else if( stage == 4 )
+            command("say 他是巡營隊裡的人，壯士一個個看仔細，留意他們腳上的靴子。");
+        else
+            command("say 他往轅門逃了，快追！");
         break;
     case 6:
         do_chat(({
@@ -161,7 +164,8 @@ int accept_object(object who, object ob)
     do_chat(({
         (: run_cmds, ({ "emote 對著名冊與密信比了又比，神色一沉。" }) :),
         (: run_cmds, ({ "say 這種收筆，營中只有一個人這樣寫。",
-                        "say 他是巡營隊裡的人，壯士自己留心看看。" }) :),
+                        "say 他是巡營隊裡的人，壯士自己留心看看。",
+                        "say 一個個看仔細，留意他們腳上的靴子。" }) :),
         (: reveal_spy($(who)) :),
     }));
     return 1;
