@@ -478,7 +478,7 @@ receive_damage (int damage, object from, object attacker)
     // 挨打的人只看「眼前的對手裡有沒有他正在殺的人」；有才不認輸（改成昏倒），
     // 對不在場的人下過 kill 的紀錄不影響切磋認輸（使用者指示，2026-12-05）。
     if(	!kill_mode 
-    &&	!sizeof(filter((query_enemy() || ({})) + ({ attacker }),
+    &&	!sizeof(filter(((object *)this_object()->query_enemy() || ({})) + ({ attacker }),
 		(: objectp($1) && is_killing($1) :)))
     &&	mapp(flag = query_exhausted())
     &&	(flag["gin"] || flag["kee"] || flag["sen"] || flag["HP"]
