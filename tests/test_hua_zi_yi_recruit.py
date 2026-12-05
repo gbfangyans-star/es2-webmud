@@ -61,8 +61,10 @@ def test_hua_zi_yi_casts_thunder_in_combat():
 
 
 def test_hua_zi_yi_unique_sword_pattern():
-    # 虛靈劍是唯一物品：拿得到才裝備（照蔚楓的寫法），拿不到不能讓 NPC 建立失敗。
+    # 虛靈劍是唯一物品：拿得到就裝備，拿不到改拿桃木劍（照蔚楓的寫法），不能讓 NPC 建立失敗。
     s = read(MUD / 'd/fengcheng/npc/hua_zi_yi.c')
     assert 'sword = carry_object("/d/fengcheng/npc/obj/numinous_sword");' in s
-    assert 'if( objectp(sword) && environment(sword) == this_object() ) sword->wield();' in s
-    assert 'numinous_sword")->wield()' not in s
+    assert 'if( !objectp(sword) || environment(sword) != this_object() )' in s
+    assert 'sword = carry_object("/d/npc/obj/peachwood_sword");' in s
+    assert 'if( objectp(sword) ) sword->wield();' in s
+    assert (MUD / 'd/npc/obj/peachwood_sword.c').exists()

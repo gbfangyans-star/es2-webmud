@@ -40,9 +40,11 @@ void create()
     }));
     set_power("S");
     setup();
-    // 虛靈劍是唯一的一把（沒有替代品）：拿得到才裝備；還在世上被別人拿著就空手（使用者規則，2026-11-20）。
+    // 虛靈劍是唯一的一把：拿得到就裝備它；被別人拿走（還在世上）時，改拿桃木劍（使用者指示，2026-12-05）。
     sword = carry_object("/d/fengcheng/npc/obj/numinous_sword");   // 虛靈劍
-    if( objectp(sword) && environment(sword) == this_object() ) sword->wield();
+    if( !objectp(sword) || environment(sword) != this_object() )
+        sword = carry_object("/d/npc/obj/peachwood_sword");   // 桃木劍
+    if( objectp(sword) ) sword->wield();
     carry_object("/d/fengcheng/npc/obj/purple_helmet")->wear();   // 紫雲盔
     carry_object("/d/npc/obj/purple_taoist_robe")->wear();   // 紫陽道袍
 }
