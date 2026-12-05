@@ -475,8 +475,10 @@ receive_damage (int damage, object from, object attacker)
     //
     // 切磋時精、氣、神任一項被打到 0 的瞬間就算輸，不必等到打成負數
     // （使用者指示，2026-12-05）。
+    // 挨打的人只看「有沒有在殺這個對手」；對別人下過 kill 的紀錄不影響
+    // 這場切磋認輸（使用者指示，2026-12-05）。沒有對手時照舊看有沒有在殺任何人。
     if(	!kill_mode 
-    &&	!is_killing()
+    &&	!(objectp(attacker) ? is_killing(attacker) : is_killing())
     &&	mapp(flag = query_exhausted())
     &&	(flag["gin"] || flag["kee"] || flag["sen"] || flag["HP"]
 	 || (query_stat_maximum("gin") > 0 && query_stat("gin") <= 0)
