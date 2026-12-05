@@ -1,13 +1,36 @@
 
 
+#include <ansi.h>
 #include <skill.h>
 
 inherit F_CLEAN_UP;
+
+// 視同對目標下 kill：做法與 kill 指令的 do_kill() 相同。
+void start_kill(object me, object obj)
+{
+    me->kill_ob(obj);
+
+    if( obj->is_fighting(me) && obj->is_killing(me) ) return;
+
+    if( userp(obj) ) {
+        obj->fight_ob(me);
+        tell_object(obj, HIR "如果你要和" + me->name()
+            + "性命相搏，請你也對這個人下一次 kill 指令。\n" NOR);
+    } else {
+        if( function_exists("accept_kill", obj)
+        &&  !obj->is_killing(me)
+        &&  obj->accept_kill(me) )
+            return;
+        if( !obj->is_killing(me) ) obj->kill_ob(me);
+        else if( !obj->is_fighting(me) ) obj->fight_ob(me);
+    }
+}
 
 int main(object me, string arg)
 {
     string spells, spl, trg;
     object target;
+    int started, result;
         
     if( me->query("life_form") == "ghost" )
         return notify_fail("人死了就一了百了, 快去找城隍復活吧!!\n");
@@ -58,6 +81,21 @@ int main(object me, string arg)
             &&  target->query_stat_current("kee") <= 0
             &&  !me->is_killing(target) && !target->is_killing(me) )
                 return notify_fail(target->name() + "已經落敗，無力再戰了。\n");
+
+            // 已經在比試（fight）中施咒，維持比試，不會變成性命相搏；
+            // 不在戰鬥中施咒，視同對目標下 kill（使用者指示，2026-12-05）。
+            if( !objectp(target) && sizeof(me->query_enemy()) )
+                target = me->query_enemy()[0];
+            if( objectp(target) && living(target) && target != me
+            &&  !me->is_fighting(target) ) {
+                if( wizardp(target) || target->query("no_fight") )
+                    return notify_fail("不行。\n");
+                if( userp(target) && !interactive(target) )
+                    return notify_fail("這人現在不在線上。\n");
+                me->set_temp("pending/hidden", 0);
+                start_kill(me, target);
+                started = 1;
+            }
         }
     }
 
@@ -72,8 +110,15 @@ int main(object me, string arg)
     }
 
     notify_fail("你請先用 enable 指令選擇你要使用的咒文系。\n");
-    if( stringp(spells = me->skill_mapped("spells")) )
-	return (int)SKILL_D(spells)->cast_spell(me, spl, target);
+    if( stringp(spells = me->skill_mapped("spells")) ) {
+	result = (int)SKILL_D(spells)->cast_spell(me, spl, target);
+	// 施咒沒成功（神不足、沒有符紙等）就取消剛才視同的 kill。
+	if( started && !result && objectp(target) ) {
+	    me->remove_killer(target);
+	    target->remove_killer(me);
+	}
+	return result;
+    }
 
     return 0;
 }
