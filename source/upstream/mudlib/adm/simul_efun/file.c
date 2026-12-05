@@ -3,6 +3,8 @@ description: Filesystem access simul_efuns.
 author: Annihilator <taedlar@gmail.com>
 ---*/
 
+void assure_file (string file);   // log_file 會用到，先宣告
+
 void cat (string file) {
     seteuid (getuid (previous_object ()));
     write (read_file(file));
