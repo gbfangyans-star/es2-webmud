@@ -486,6 +486,9 @@ receive_damage (int damage, object from, object attacker)
         foreach(stat, ob in flag)
             set_stat_current(stat, stat == "HP" ? 1 : 0);
 
+	// 比試輸了疲勞 +10（疲勞到 80 就不能再用 fight 指令主動比試，見 cmds/std/fight.c）。
+	if( userp(this_object()) ) supplement_stat("fatigue", 10);
+
 	clear_statistic_flags();
 
         // ask all enemy to stop, they've done enough.
