@@ -12,6 +12,8 @@ inherit "/custom/legacy_npc/legacy_npc";
 
 void create()
 {
+    object sword;
+
     seteuid(getuid());
     set_name("華子儀", ({ "hua zi-yi", "hua", "zi-yi", "yi" }));
     set("title", "青雲觀主");
@@ -26,9 +28,21 @@ void create()
     set_skill("dodge", 100);
     set_skill("parry", 100);
     set("custom_faction", FACTION);   // 紫衣派（docs/martial_arts/門派武功對照表.md）
+    // 戰鬥中施放天師道法【雷法】（使用者指示，2026-12-05）：咒術要在戰鬥時由 chat_msg_combat 下 cast 指令，
+    // 只設技能不會自己施法；cast 1～4 是雷法四道咒文的簡寫（澤雷、爆雷、神光雷、六卦熒雷）。
+    map_skill("spells", "taoism-thunder");
+    set("chat_chance_combat", 50);
+    set("chat_msg_combat", ({
+        (: command, "cast 1" :),
+        (: command, "cast 2" :),
+        (: command, "cast 3" :),
+        (: command, "cast 4" :)
+    }));
     set_power("S");
     setup();
-    carry_object("/d/fengcheng/npc/obj/numinous_sword")->wield();   // 虛靈劍
+    // 虛靈劍是唯一的一把（沒有替代品）：拿得到才裝備；還在世上被別人拿著就空手（使用者規則，2026-11-20）。
+    sword = carry_object("/d/fengcheng/npc/obj/numinous_sword");   // 虛靈劍
+    if( objectp(sword) && environment(sword) == this_object() ) sword->wield();
     carry_object("/d/fengcheng/npc/obj/purple_helmet")->wear();   // 紫雲盔
     carry_object("/d/npc/obj/purple_taoist_robe")->wear();   // 紫陽道袍
 }
