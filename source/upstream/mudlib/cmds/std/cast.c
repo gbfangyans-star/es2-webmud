@@ -78,6 +78,7 @@ int main(object me, string arg)
             if( me->query_stat_current("kee") <= 0 )
                 return notify_fail("你氣力已盡，沒有餘力再施展咒法。\n");
             if( objectp(target) && living(target) && target != me
+            &&  target->query_stat_maximum("kee") > 0
             &&  target->query_stat_current("kee") <= 0
             &&  !me->is_killing(target) && !target->is_killing(me) )
                 return notify_fail(target->name() + "已經落敗，無力再戰了。\n");
