@@ -472,9 +472,13 @@ receive_damage (int damage, object from, object attacker)
     //    (And nobody is killing this character, however, this costs too much
     //    code to check, so let give it a chance in next turn.)
     // 3. This character is exhausting in next turn.
+    // 4. 不是「玩家被 NPC 打倒」：玩家在比試（fight）中被 NPC 打到氣盡，
+    //    照一般規則昏倒，不再自動回到 1 點、結束戰鬥。否則玩家永遠輸不了，
+    //    可以對任何 NPC 無限重新開打（尤其是施咒直接開戰，不必經過 NPC 同意）。
     //
     if(	!kill_mode 
     &&	!is_killing()
+    &&	!(userp(this_object()) && objectp(attacker) && !userp(attacker))
     &&	mapp(flag = query_exhausted())
     &&	(flag["gin"] || flag["kee"] || flag["sen"] || flag["HP"]) )
     {

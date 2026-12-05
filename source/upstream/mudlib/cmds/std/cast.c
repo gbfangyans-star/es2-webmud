@@ -40,6 +40,16 @@ int main(object me, string arg)
 
     spl = replace_string( spl, " ", "_");
 
+    // 禁止戰鬥的房間（no_fight：客棧、廟宇、商店、渡口等）不能施展攻擊性的咒文；
+    // 治療、召喚、祈天這類非攻擊的咒文不受影響。各咒文系用 is_attack_spell() 回報哪些咒文是攻擊。
+    if( environment(me)->query("no_fight") && stringp(spells = me->skill_mapped("spells")) ) {
+        object art = SKILL_D(spells);
+
+        if( objectp(art) && function_exists("is_attack_spell", art)
+        &&  art->is_attack_spell(spl) )
+            return notify_fail("這裡禁止戰鬥。\n");
+    }
+
     notify_fail("你請先用 enable 指令選擇你要使用的咒文系。\n");
     if( stringp(spells = me->skill_mapped("spells")) )
 	return (int)SKILL_D(spells)->cast_spell(me, spl, target);
