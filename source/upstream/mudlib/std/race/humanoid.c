@@ -300,6 +300,9 @@ statistic_exhausted(object ob, mapping flag)
     if( flag["HP"] )
     {
 	ob->die();
+	// 有些 NPC 的 die() 會直接把自己銷毀（例如茅山狗化作青煙），
+	// 這時 ob 已經是 0，不必再處理（2026-12-05）。
+	if( !ob ) return 1;
 	if( !userp(ob) ) {
 	    destruct(ob);
 	    return 1;
