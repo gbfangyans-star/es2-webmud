@@ -404,7 +404,7 @@ receive_damage (int damage, object from, object attacker)
 {
     int max, kill_mode = 0;
     mapping flag;
-    string from_type;
+    string from_type, main_stat;
 
     if( damage < 1 ) return 0;
     if( !living(this_object()) ) damage *= 10;
@@ -473,10 +473,14 @@ receive_damage (int damage, object from, object attacker)
     //    code to check, so let give it a chance in next turn.)
     // 3. This character is exhausting in next turn.
     //
+    // 切磋時氣（鬼魂是精）被打到 0 的瞬間就算輸，不必等到打成負數
+    // （使用者指示，2026-12-05）。
+    main_stat = query("life_form") == "ghost" ? "gin" : "kee";
     if(	!kill_mode 
     &&	!is_killing()
     &&	mapp(flag = query_exhausted())
-    &&	(flag["gin"] || flag["kee"] || flag["sen"] || flag["HP"]) )
+    &&	(flag["gin"] || flag["kee"] || flag["sen"] || flag["HP"]
+	 || query_stat(main_stat) <= 0) )
     {
         string stat;
         object ob;
@@ -484,6 +488,8 @@ receive_damage (int damage, object from, object attacker)
 	// fix all exhausted stats to zero.
         foreach(stat, ob in flag)
             set_stat_current(stat, 1);
+	if( query_stat(main_stat) <= 0 )
+	    set_stat_current(main_stat, 1);
 
 	clear_statistic_flags();
 
