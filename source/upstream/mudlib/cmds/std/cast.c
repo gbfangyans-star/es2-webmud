@@ -40,6 +40,27 @@ int main(object me, string arg)
 
     spl = replace_string( spl, " ", "_");
 
+    // 攻擊性的咒文（各咒文系用 is_attack_spell() 回報哪些咒文是攻擊）：
+    // 1. 禁止戰鬥的房間（no_fight：客棧、廟宇、商店、渡口等）不能施展。
+    // 2. 比試落敗的人氣力已盡（氣被補正回 0），不能立刻再施咒重新開打；
+    //    對方是落敗的人也一樣；雙方 kill 的生死相搏不受限。
+    //    治療、召喚、祈天這類非攻擊的咒文不受影響。
+    if( stringp(spells = me->skill_mapped("spells")) ) {
+        object art = SKILL_D(spells);
+
+        if( objectp(art) && function_exists("is_attack_spell", art)
+        &&  art->is_attack_spell(spl) ) {
+            if( environment(me)->query("no_fight") )
+                return notify_fail("這裡禁止戰鬥。\n");
+            if( me->query_stat_current("kee") <= 0 )
+                return notify_fail("你氣力已盡，沒有餘力再施展咒法。\n");
+            if( objectp(target) && living(target) && target != me
+            &&  target->query_stat_current("kee") <= 0
+            &&  !me->is_killing(target) && !target->is_killing(me) )
+                return notify_fail(target->name() + "已經落敗，無力再戰了。\n");
+        }
+    }
+
     // 禁止戰鬥的房間（no_fight：客棧、廟宇、商店、渡口等）不能施展攻擊性的咒文；
     // 治療、召喚、祈天這類非攻擊的咒文不受影響。各咒文系用 is_attack_spell() 回報哪些咒文是攻擊。
     if( environment(me)->query("no_fight") && stringp(spells = me->skill_mapped("spells")) ) {
